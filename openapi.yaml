@@ -1,0 +1,398 @@
+openapi: 3.0.3
+info:
+  title: Food Delivery Orders API
+  version: 1.0.0
+  description: |
+    RESTful API built with Python and Flask to manage food delivery orders.
+
+    The current implementation uses in-memory storage. Orders reset when the Flask
+    application restarts.
+
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local development server (available only on the machine running Flask)
+
+tags:
+  - name: General
+  - name: Menu
+  - name: Orders
+  - name: Order Status
+
+paths:
+  /:
+    get:
+      tags: [General]
+      summary: Health check and endpoint list
+      responses:
+        '200':
+          description: API is running.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  message:
+                    type: string
+                    example: Food Delivery Orders API is running.
+                  endpoints:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        method:
+                          type: string
+                        url:
+                          type: string
+                        description:
+                          type: string
+
+  /menu:
+    get:
+      tags: [Menu]
+      summary: Get menu
+      description: Returns all available menu items and their prices.
+      responses:
+        '200':
+          description: Menu retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MenuItem'
+              example:
+                - name: Burger
+                  price: 80
+                - name: Pizza
+                  price: 120
+                - name: Fries
+                  price: 30
+                - name: Salad
+                  price: 50
+                - name: Cola
+                  price: 20
+
+  /orders:
+    get:
+      tags: [Orders]
+      summary: Get all orders
+      description: Returns all orders, optionally filtered by status.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: Return only orders with this status.
+          schema:
+            type: string
+            enum: [Placed, Preparing, Delivered, Cancelled]
+      responses:
+        '200':
+          description: Orders retrieved successfully. Returns an empty array if no orders match.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid status value.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags: [Orders]
+      summary: Create an order
+      description: Creates an order. The server assigns the ID, calculates the total, and sets status to Placed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderInput'
+            example:
+              customer_name: Mona
+              address: Alexandria
+              items:
+                - name: Burger
+                  quantity: 2
+                - name: Cola
+                  quantity: 1
+      responses:
+        '201':
+          description: Order created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+              example:
+                id: 4
+                customer_name: Mona
+                address: Alexandria
+                items:
+                  - name: Burger
+                    quantity: 2
+                  - name: Cola
+                    quantity: 1
+                total: 180
+                status: Placed
+        '400':
+          description: Invalid JSON body or order data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /orders/{order_id}:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    get:
+      tags: [Orders]
+      summary: Get order by ID
+      responses:
+        '200':
+          description: Order found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Order does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags: [Orders]
+      summary: Update an order
+      description: Replaces the order details. Only orders with status Placed can be updated. The total is recalculated.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderInput'
+            example:
+              customer_name: Mona
+              address: Alexandria
+              items:
+                - name: Pizza
+                  quantity: 1
+      responses:
+        '200':
+          description: Order updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid JSON body or order data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Order does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Only Placed orders can be edited.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags: [Orders]
+      summary: Delete an order
+      description: Deletes an order only when its status is Placed or Cancelled.
+      responses:
+        '200':
+          description: Order deleted successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Order 1 deleted.
+        '404':
+          description: Order does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Orders in the current status cannot be deleted.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /orders/{order_id}/cancel:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    post:
+      tags: [Order Status]
+      summary: Cancel an order
+      description: Attempts to change the order status to Cancelled. The transition rules are enforced by the API.
+      responses:
+        '200':
+          description: Order cancelled successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Order does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Current status does not allow cancellation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /orders/{order_id}/status:
+    parameters:
+      - $ref: '#/components/parameters/OrderId'
+    patch:
+      tags: [Order Status]
+      summary: Change order status
+      description: Changes status only when the requested transition is allowed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [Placed, Preparing, Delivered, Cancelled]
+            example:
+              status: Preparing
+      responses:
+        '200':
+          description: Status updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          description: Invalid JSON body or status value.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Order does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Requested status transition is not allowed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  parameters:
+    OrderId:
+      name: order_id
+      in: path
+      required: true
+      description: Numeric ID of the order.
+      schema:
+        type: integer
+        minimum: 1
+
+  schemas:
+    MenuItem:
+      type: object
+      properties:
+        name:
+          type: string
+          enum: [Burger, Pizza, Fries, Salad, Cola]
+          example: Burger
+        price:
+          type: integer
+          example: 80
+
+    OrderItem:
+      type: object
+      required: [name, quantity]
+      properties:
+        name:
+          type: string
+          enum: [Burger, Pizza, Fries, Salad, Cola]
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 10
+          example: 2
+
+    OrderInput:
+      type: object
+      required: [customer_name, address, items]
+      properties:
+        customer_name:
+          type: string
+          minLength: 1
+          example: Mona
+        address:
+          type: string
+          minLength: 1
+          example: Alexandria
+        items:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/OrderItem'
+          description: Product names must be unique within the items array.
+
+    Order:
+      allOf:
+        - $ref: '#/components/schemas/OrderInput'
+        - type: object
+          required: [id, total, status]
+          properties:
+            id:
+              type: integer
+              example: 4
+            total:
+              type: integer
+              example: 180
+            status:
+              type: string
+              enum: [Placed, Preparing, Delivered, Cancelled]
+              example: Placed
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: quantity must be an integer from 1 to 10.
+        field:
+          type: string
+          nullable: true
+          example: items[0].quantity
