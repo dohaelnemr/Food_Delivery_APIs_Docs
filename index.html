@@ -1,28 +1,901 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Delivery Orders API - Documentation</title>
-  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
-  <style>
-    body { margin: 0; background: #fafafa; }
-    .topbar { display: none; }
-    #swagger-ui { max-width: 1200px; margin: 0 auto; }
-  </style>
-</head>
-<body>
-  <div id="swagger-ui"></div>
-  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
-  <script>
-    window.onload = () => {
-      SwaggerUIBundle({
-        url: "./openapi.yaml",
-        dom_id: "#swagger-ui",
-        deepLinking: true,
-        displayRequestDuration: true
-      });
-    };
-  </script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Read-only documentation and saved examples for Food Delivery Orders API"><title>Food Delivery Orders API | Documentation</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#65718a;--line:#e3e9f2;--accent:#3157a4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.hero{background:linear-gradient(130deg,#15264b,#294d88);color:#fff;padding:54px max(24px,calc((100% - 1100px)/2)) 42px}.hero .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9d8f4;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}.hero p{max-width:760px;color:#e1e9f8;margin:0}.wrap{max-width:1100px;margin:28px auto;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}.stat,.notice,.folder{background:var(--card);border:1px solid var(--line);border-radius:14px}.stat{padding:16px}.stat strong{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}.notice{padding:16px 18px;margin-bottom:28px;color:#46536b}.folder{margin:20px 0;overflow:hidden}.folder-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--accent);font-weight:800}.folder h2{margin:3px 0 0;font-size:22px}.count{font-size:12px;color:var(--muted);background:#f0f3f9;padding:5px 10px;border-radius:20px}.request{border-bottom:1px solid var(--line)}.request:last-child{border-bottom:0}.request summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 20px}.request summary::-webkit-details-marker{display:none}.request summary:after{content:'+';margin-left:auto;color:var(--muted);font-size:20px}.request[open] summary:after{content:'−'}.method{font-size:11px;font-weight:800;min-width:58px;text-align:center;padding:4px 7px;border-radius:5px;background:#edf1f8;color:#42516c}.method.get{background:#e6f6ed;color:#167447}.method.post{background:#e8efff;color:#2855a8}.method.put{background:#fff2dc;color:#9a5b00}.method.patch{background:#f2eaff;color:#7040a5}.method.delete{background:#ffe9e8;color:#b52c2c}.request summary code{font-size:13px;color:#26344f}.request-name{color:var(--muted);font-size:13px}.status{font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;white-space:nowrap;margin-left:auto}.status.good{background:#e7f7ed;color:#167447}.status.bad{background:#fff0ed;color:#b9382d}.status.neutral{background:#eef1f6;color:#536078}.detail{padding:0 22px 20px 90px}.detail h4{margin:17px 0 7px;font-size:13px}.endpoint-url{color:var(--muted);font-size:12px;overflow-wrap:anywhere}pre{margin:0;background:#111c30;color:#e4ecfb;padding:14px;border-radius:9px;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:#f0f3f9;border:1px solid var(--line);padding:5px 9px;border-radius:7px;font-size:12px}.response-head{display:flex;align-items:center;gap:12px}.response-head h4{flex:1}.muted,footer{color:var(--muted)}footer{text-align:center;padding:30px 10px;font-size:12px}.readonly{display:inline-block;margin-top:16px;border:1px solid #829ac4;color:#e5edfb;border-radius:20px;padding:4px 10px;font-size:12px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.request summary{gap:7px;flex-wrap:wrap}.request-name{width:100%;padding-left:2px}.detail{padding:0 14px 18px}.folder-head{padding:16px}.status{margin-left:0}}
+</style></head><body><header class="hero"><div class="tag">API Documentation</div><h1>Food Delivery Orders API</h1><p>A read-only reference built from the exported Postman collection. Browse request methods, endpoints, parameters, request payloads, saved response examples, and test scripts.</p><span class="readonly">VIEW ONLY · No requests are sent from this page</span></header><main class="wrap"><div class="stats"><div class="stat"><strong>67</strong><span>Saved requests / test cases</span></div><div class="stat"><strong>2</strong><span>Collection sections</span></div><div class="stat"><strong>5</strong><span>HTTP methods</span></div><div class="stat"><strong>67</strong><span>Saved response examples</span></div></div><div class="notice"><b>About this documentation</b><br>This page is a static, read-only presentation of the exported Postman collection. It does not connect to the local Flask server, execute requests, or modify data. Saved responses show the examples captured in Postman at export time. The API base URL used in the collection is <code>http://127.0.0.1:5000</code>, which is local to the developer's computer.</div><section class="folder"><div class="folder-head"><div><span class="eyebrow">SECTION 01</span><h2>01 Happy Paths</h2></div><span class="count">18 examples</span></div><details class="request"><summary><span class="method get">GET</span><code>/</code><span class="request-name">Service status &amp; route list</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is ok&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;ok&quot;); });</pre><div class="response-head"><h4>Saved response: Service status &amp; route list</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;endpoints&quot;: [
+    {
+      &quot;description&quot;: &quot;Show the API routes&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;/&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Get the menu and prices&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;/menu&quot;
+    },
+    {
+      &quot;description&quot;: &quot;List orders with an optional status filter&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;/orders&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Get one order by ID&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;url&quot;: &quot;/orders/&lt;order_id&gt;&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Create an order&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;/orders&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Cancel an order&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;url&quot;: &quot;/orders/&lt;order_id&gt;/cancel&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Replace the details of a placed order&quot;,
+      &quot;method&quot;: &quot;PUT&quot;,
+      &quot;url&quot;: &quot;/orders/&lt;order_id&gt;&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Change an order&#x27;s status&quot;,
+      &quot;method&quot;: &quot;PATCH&quot;,
+      &quot;url&quot;: &quot;/orders/&lt;order_id&gt;/status&quot;
+    },
+    {
+      &quot;description&quot;: &quot;Delete a placed or cancelled order&quot;,
+      &quot;method&quot;: &quot;DELETE&quot;,
+      &quot;url&quot;: &quot;/orders/&lt;order_id&gt;&quot;
+    }
+  ],
+  &quot;message&quot;: &quot;Food Delivery Orders API is running.&quot;,
+  &quot;status&quot;: &quot;ok&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/menu</code><span class="request-name">View menu</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/menu</p><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: View menu</h4><span class="status good">200 OK</span></div><pre>[
+  {
+    &quot;name&quot;: &quot;Burger&quot;,
+    &quot;price&quot;: 80
+  },
+  {
+    &quot;name&quot;: &quot;Pizza&quot;,
+    &quot;price&quot;: 120
+  },
+  {
+    &quot;name&quot;: &quot;Fries&quot;,
+    &quot;price&quot;: 30
+  },
+  {
+    &quot;name&quot;: &quot;Salad&quot;,
+    &quot;price&quot;: 50
+  },
+  {
+    &quot;name&quot;: &quot;Cola&quot;,
+    &quot;price&quot;: 20
+  }
+]</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders</code><span class="request-name">List all orders</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: List all orders</h4><span class="status good">200 OK</span></div><pre>[
+  {
+    &quot;address&quot;: &quot;12 Nile St, Shibin El Kom&quot;,
+    &quot;customer_name&quot;: &quot;Ahmed Hassan&quot;,
+    &quot;id&quot;: 1,
+    &quot;items&quot;: [
+      {
+        &quot;name&quot;: &quot;Burger&quot;,
+        &quot;quantity&quot;: 2
+      },
+      {
+        &quot;name&quot;: &quot;Cola&quot;,
+        &quot;quantity&quot;: 2
+      }
+    ],
+    &quot;status&quot;: &quot;Placed&quot;,
+    &quot;total&quot;: 200
+  },
+  {
+    &quot;address&quot;: &quot;5 Garden St, Shibin El Kom&quot;,
+    &quot;customer_name&quot;: &quot;Sara Ali&quot;,
+    &quot;id&quot;: 2,
+    &quot;items&quot;: [
+      {
+        &quot;name&quot;: &quot;Pizza&quot;,
+        &quot;quantity&quot;: 1
+      }
+    ],
+    &quot;status&quot;: &quot;Preparing&quot;,
+    &quot;total&quot;: 120
+  },
+  {
+    &quot;address&quot;: &quot;20 Univ. Ave, Shibin El Kom&quot;,
+    &quot;customer_name&quot;: &quot;Omar Khaled&quot;,
+    &quot;id&quot;: 3,
+    &quot;items&quot;: [
+      {
+        &quot;name&quot;: &quot;Salad&quot;,
+        &quot;quantity&quot;: 1
+      },
+      {
+        &quot;name&quot;: &quot;Fries&quot;,
+        &quot;quantity&quot;: 1
+      }
+    ],
+    &quot;status&quot;: &quot;Delivered&quot;,
+    &quot;total&quot;: 80
+  }
+]</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders?status=Placed</code><span class="request-name">Filter orders by status (Placed)</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders?status=Placed</p><h4>Query parameters</h4><div class="chips"><span><b>status</b> = Placed</span></div><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: Filter orders by status (Placed)</h4><span class="status good">200 OK</span></div><pre>[
+  {
+    &quot;address&quot;: &quot;12 Nile St, Shibin El Kom&quot;,
+    &quot;customer_name&quot;: &quot;Ahmed Hassan&quot;,
+    &quot;id&quot;: 1,
+    &quot;items&quot;: [
+      {
+        &quot;name&quot;: &quot;Burger&quot;,
+        &quot;quantity&quot;: 2
+      },
+      {
+        &quot;name&quot;: &quot;Cola&quot;,
+        &quot;quantity&quot;: 2
+      }
+    ],
+    &quot;status&quot;: &quot;Placed&quot;,
+    &quot;total&quot;: 200
+  }
+]</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">Create order A</span><span class="status good">201</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (4)</h4><pre>pm.test(&quot;Status is 201&quot;, function () { pm.response.to.have.status(201); });
+pm.test(&quot;total is 260&quot;, function () { pm.expect(pm.response.json().total).to.eql(260); });
+pm.test(&quot;status is Placed&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Placed&quot;); });
+pm.collectionVariables.set(&quot;orderId&quot;, pm.response.json().id);</pre><div class="response-head"><h4>Saved response: Create order A</h4><span class="status good">201 CREATED</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;id&quot;: 5,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 260
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders/5</code><span class="request-name">Get order A</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/5</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;customer_name is Mona Adel&quot;, function () { pm.expect(pm.response.json().customer_name).to.eql(&quot;Mona Adel&quot;); });</pre><div class="response-head"><h4>Saved response: Get order A</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;id&quot;: 5,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 260
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/5</code><span class="request-name">Edit order A (while Placed)</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/5</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Burger&quot;,
+      &quot;quantity&quot;: 3
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;total is 240&quot;, function () { pm.expect(pm.response.json().total).to.eql(240); });</pre><div class="response-head"><h4>Saved response: Edit order A (while Placed)</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;id&quot;: 5,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Burger&quot;,
+      &quot;quantity&quot;: 3
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 240
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/5/status</code><span class="request-name">Order A -&gt; Preparing</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/5/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Preparing&quot;
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is Preparing&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Preparing&quot;); });</pre><div class="response-head"><h4>Saved response: Order A -&gt; Preparing</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;id&quot;: 5,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Burger&quot;,
+      &quot;quantity&quot;: 3
+    }
+  ],
+  &quot;status&quot;: &quot;Preparing&quot;,
+  &quot;total&quot;: 240
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/5/status</code><span class="request-name">Order A -&gt; Delivered</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/5/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Delivered&quot;
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is Delivered&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Delivered&quot;); });</pre><div class="response-head"><h4>Saved response: Order A -&gt; Delivered</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;id&quot;: 5,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Burger&quot;,
+      &quot;quantity&quot;: 3
+    }
+  ],
+  &quot;status&quot;: &quot;Delivered&quot;,
+  &quot;total&quot;: 240
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">Create order B</span><span class="status good">201</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Ahmed Ali&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Fries&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 201&quot;, function () { pm.response.to.have.status(201); });
+pm.collectionVariables.set(&quot;orderBId&quot;, pm.response.json().id);</pre><div class="response-head"><h4>Saved response: Create order B</h4><span class="status good">201 CREATED</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Ahmed Ali&quot;,
+  &quot;id&quot;: 6,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Fries&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 30
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders/6/cancel</code><span class="request-name">Cancel order B (from Placed)</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/6/cancel</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is Cancelled&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Cancelled&quot;); });</pre><div class="response-head"><h4>Saved response: Cancel order B (from Placed)</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Ahmed Ali&quot;,
+  &quot;id&quot;: 6,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Fries&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ],
+  &quot;status&quot;: &quot;Cancelled&quot;,
+  &quot;total&quot;: 30
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/6</code><span class="request-name">Delete cancelled order B</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/6</p><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: Delete cancelled order B</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;message&quot;: &quot;Order 6 deleted.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders/6</code><span class="request-name">Get deleted order B (404)</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/6</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: Get deleted order B (404)</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 6 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">Create order C</span><span class="status good">201</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mohammed Ahmed&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Salad&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 201&quot;, function () { pm.response.to.have.status(201); });
+pm.collectionVariables.set(&quot;orderCId&quot;, pm.response.json().id);</pre><div class="response-head"><h4>Saved response: Create order C</h4><span class="status good">201 CREATED</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mohammed Ahmed&quot;,
+  &quot;id&quot;: 7,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Salad&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 100
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/7/status</code><span class="request-name">Order C -&gt; Preparing</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/7/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Preparing&quot;
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is Preparing&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Preparing&quot;); });</pre><div class="response-head"><h4>Saved response: Order C -&gt; Preparing</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mohammed Ahmed&quot;,
+  &quot;id&quot;: 7,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Salad&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ],
+  &quot;status&quot;: &quot;Preparing&quot;,
+  &quot;total&quot;: 100
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders/7/cancel</code><span class="request-name">Cancel order C (from Preparing)</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/7/cancel</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });
+pm.test(&quot;status is Cancelled&quot;, function () { pm.expect(pm.response.json().status).to.eql(&quot;Cancelled&quot;); });</pre><div class="response-head"><h4>Saved response: Cancel order C (from Preparing)</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Mohammed Ahmed&quot;,
+  &quot;id&quot;: 7,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Salad&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ],
+  &quot;status&quot;: &quot;Cancelled&quot;,
+  &quot;total&quot;: 100
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">Create order D</span><span class="status good">201</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Amira Abdulla&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 4
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 201&quot;, function () { pm.response.to.have.status(201); });
+pm.collectionVariables.set(&quot;orderDId&quot;, pm.response.json().id);</pre><div class="response-head"><h4>Saved response: Create order D</h4><span class="status good">201 CREATED</span></div><pre>{
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;customer_name&quot;: &quot;Amira Abdulla&quot;,
+  &quot;id&quot;: 8,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 4
+    }
+  ],
+  &quot;status&quot;: &quot;Placed&quot;,
+  &quot;total&quot;: 80
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/8</code><span class="request-name">Delete placed order D</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/8</p><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: Delete placed order D</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;message&quot;: &quot;Order 8 deleted.&quot;
+}</pre></div></details></section><section class="folder"><div class="folder-head"><div><span class="eyebrow">SECTION 02</span><h2>02 Failure Tests</h2></div><span class="count">49 examples</span></div><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST empty body</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: POST empty body</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST malformed JSON</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{&quot;customer_name&quot;: &quot;Mona&quot;,</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: POST malformed JSON</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST primitive payload</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>&quot;hello&quot;</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: POST primitive payload</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST wrong Content-Type (text/plain)</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: text/plain</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: POST wrong Content-Type (text/plain)</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Content-Type must be application/json.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST whitespace-only name</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;   &quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is customer_name&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;customer_name&quot;); });</pre><div class="response-head"><h4>Saved response: POST whitespace-only name</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;customer_name&quot;,
+  &quot;message&quot;: &quot;customer_name must be a non-empty string.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST name is a number</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: 123,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is customer_name&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;customer_name&quot;); });</pre><div class="response-head"><h4>Saved response: POST name is a number</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;customer_name&quot;,
+  &quot;message&quot;: &quot;customer_name must be a non-empty string.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST missing address</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;A&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is address&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;address&quot;); });</pre><div class="response-head"><h4>Saved response: POST missing address</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;address&quot;,
+  &quot;message&quot;: &quot;address must be a non-empty string.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST whitespace-only address</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;  &quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is address&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;address&quot;); });</pre><div class="response-head"><h4>Saved response: POST whitespace-only address</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;address&quot;,
+  &quot;message&quot;: &quot;address must be a non-empty string.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST items empty array</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: []
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items&quot;); });</pre><div class="response-head"><h4>Saved response: POST items empty array</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items&quot;,
+  &quot;message&quot;: &quot;items must be an array with 1 to 10 entries.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST items not an array</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: &quot;Pizza&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items&quot;); });</pre><div class="response-head"><h4>Saved response: POST items not an array</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items&quot;,
+  &quot;message&quot;: &quot;items must be an array with 1 to 10 entries.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST 11 item lines</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items&quot;); });</pre><div class="response-head"><h4>Saved response: POST 11 item lines</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items&quot;,
+  &quot;message&quot;: &quot;items must be an array with 1 to 10 entries.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST item not an object</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    &quot;Pizza&quot;
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0]&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0]&quot;); });</pre><div class="response-head"><h4>Saved response: POST item not an object</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0]&quot;,
+  &quot;message&quot;: &quot;Each item must be an object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST unknown menu item</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Sushi&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].name&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].name&quot;); });</pre><div class="response-head"><h4>Saved response: POST unknown menu item</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].name&quot;,
+  &quot;message&quot;: &quot;name must be one of: Burger, Pizza, Fries, Salad, Cola.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST quantity boolean</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: true
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: POST quantity boolean</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST quantity float</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1.5
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: POST quantity float</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST quantity string</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: &quot;2&quot;
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: POST quantity string</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST quantity 0</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 0
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: POST quantity 0</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST quantity 11</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 11
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: POST quantity 11</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders</code><span class="request-name">POST duplicate item lines</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[1].name&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[1].name&quot;); });</pre><div class="response-head"><h4>Saved response: POST duplicate item lines</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[1].name&quot;,
+  &quot;message&quot;: &quot;Duplicate item &#x27;Pizza&#x27;. Combine it into one entry.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/1</code><span class="request-name">PUT empty body (order 1)</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT empty body (order 1)</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/1</code><span class="request-name">PUT array payload (order 1)</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>[]</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT array payload (order 1)</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/1</code><span class="request-name">PUT invalid quantity (order 1)</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 99
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is items[0].quantity&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;items[0].quantity&quot;); });</pre><div class="response-head"><h4>Saved response: PUT invalid quantity (order 1)</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;items[0].quantity&quot;,
+  &quot;message&quot;: &quot;quantity must be an integer from 1 to 10.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/2</code><span class="request-name">PUT order not Placed - Preparing (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/2</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Ahmed Ali&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT order not Placed - Preparing (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;message&quot;: &quot;Only orders with status &#x27;Placed&#x27; can be edited (this one is &#x27;Preparing&#x27;).&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/3</code><span class="request-name">PUT order not Placed - Delivered (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/3</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mohammed Ahmed&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT order not Placed - Delivered (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;message&quot;: &quot;Only orders with status &#x27;Placed&#x27; can be edited (this one is &#x27;Delivered&#x27;).&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/9999</code><span class="request-name">PUT unknown ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9999</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT unknown ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 9999 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/orders/abc</code><span class="request-name">PUT non-numeric ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/abc</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PUT non-numeric ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;The requested resource was not found.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/1/status</code><span class="request-name">PATCH invalid status value</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Flying&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH invalid status value</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;status must be one of: Placed, Preparing, Delivered, Cancelled.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/1/status</code><span class="request-name">PATCH status missing</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH status missing</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;status must be one of: Placed, Preparing, Delivered, Cancelled.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/1/status</code><span class="request-name">PATCH array payload</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>[]</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH array payload</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Request body must be a valid JSON object.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/1/status</code><span class="request-name">PATCH skip a step Placed -&gt; Delivered (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Delivered&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH skip a step Placed -&gt; Delivered (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Placed&#x27; to &#x27;Delivered&#x27;. Allowed: Preparing, Cancelled.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/3/status</code><span class="request-name">PATCH backwards Delivered -&gt; Placed (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/3/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Placed&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH backwards Delivered -&gt; Placed (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Delivered&#x27; to &#x27;Placed&#x27;. Allowed: none.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/3/status</code><span class="request-name">PATCH Delivered -&gt; Cancelled (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/3/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Cancelled&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH Delivered -&gt; Cancelled (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Delivered&#x27; to &#x27;Cancelled&#x27;. Allowed: none.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/9999/status</code><span class="request-name">PATCH unknown ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9999/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Preparing&quot;
+}</pre><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH unknown ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 9999 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders/3/cancel</code><span class="request-name">Cancel delivered order (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/3/cancel</p><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: Cancel delivered order (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Delivered&#x27; to &#x27;Cancelled&#x27;. Allowed: none.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders/9999/cancel</code><span class="request-name">Cancel unknown ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9999/cancel</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: Cancel unknown ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 9999 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders/1/cancel</code><span class="request-name">GET on /cancel route (405)</span><span class="status bad">405</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/1/cancel</p><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 405&quot;, function () { pm.response.to.have.status(405); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;Allow header present&quot;, function () { pm.expect(pm.response.headers.has(&quot;Allow&quot;)).to.be.true; });</pre><div class="response-head"><h4>Saved response: GET on /cancel route (405)</h4><span class="status bad">405 METHOD NOT ALLOWED</span></div><pre>{
+  &quot;error&quot;: &quot;Method Not Allowed&quot;,
+  &quot;message&quot;: &quot;This HTTP method is not allowed on this route.&quot;
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/2</code><span class="request-name">DELETE Preparing order (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/2</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: DELETE Preparing order (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;message&quot;: &quot;Orders with status &#x27;Preparing&#x27; cannot be deleted.&quot;
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/3</code><span class="request-name">DELETE Delivered order (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/3</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: DELETE Delivered order (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;message&quot;: &quot;Orders with status &#x27;Delivered&#x27; cannot be deleted.&quot;
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/9999</code><span class="request-name">DELETE unknown ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9999</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: DELETE unknown ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 9999 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders/9999</code><span class="request-name">GET unknown ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9999</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: GET unknown ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Order 9999 does not exist.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders/abc</code><span class="request-name">GET non-numeric ID</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/abc</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: GET non-numeric ID</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;The requested resource was not found.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/orders?status=Flying</code><span class="request-name">GET invalid status filter</span><span class="status bad">400</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders?status=Flying</p><h4>Query parameters</h4><div class="chips"><span><b>status</b> = Flying</span></div><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 400&quot;, function () { pm.response.to.have.status(400); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: GET invalid status filter</h4><span class="status bad">400 BAD REQUEST</span></div><pre>{
+  &quot;error&quot;: &quot;Bad Request&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;status must be one of: Placed, Preparing, Delivered, Cancelled.&quot;
+}</pre></div></details><details class="request"><summary><span class="method get">GET</span><code>/unknown</code><span class="request-name">Unknown route</span><span class="status bad">404</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/unknown</p><h4>Postman tests (2)</h4><pre>pm.test(&quot;Status is 404&quot;, function () { pm.response.to.have.status(404); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });</pre><div class="response-head"><h4>Saved response: Unknown route</h4><span class="status bad">404 NOT FOUND</span></div><pre>{
+  &quot;error&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;The requested resource was not found.&quot;
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders</code><span class="request-name">DELETE /orders (405)</span><span class="status bad">405</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders</p><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 405&quot;, function () { pm.response.to.have.status(405); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;Allow header present&quot;, function () { pm.expect(pm.response.headers.has(&quot;Allow&quot;)).to.be.true; });</pre><div class="response-head"><h4>Saved response: DELETE /orders (405)</h4><span class="status bad">405 METHOD NOT ALLOWED</span></div><pre>{
+  &quot;error&quot;: &quot;Method Not Allowed&quot;,
+  &quot;message&quot;: &quot;This HTTP method is not allowed on this route.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/menu</code><span class="request-name">POST /menu (405)</span><span class="status bad">405</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/menu</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 405&quot;, function () { pm.response.to.have.status(405); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;Allow header present&quot;, function () { pm.expect(pm.response.headers.has(&quot;Allow&quot;)).to.be.true; });</pre><div class="response-head"><h4>Saved response: POST /menu (405)</h4><span class="status bad">405 METHOD NOT ALLOWED</span></div><pre>{
+  &quot;error&quot;: &quot;Method Not Allowed&quot;,
+  &quot;message&quot;: &quot;This HTTP method is not allowed on this route.&quot;
+}</pre></div></details><details class="request"><summary><span class="method put">PUT</span><code>/</code><span class="request-name">PUT / (405)</span><span class="status bad">405</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;customer_name&quot;: &quot;Mona Adel&quot;,
+  &quot;address&quot;: &quot;7 Tahrir St, Menouf&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;name&quot;: &quot;Pizza&quot;,
+      &quot;quantity&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;Cola&quot;,
+      &quot;quantity&quot;: 1
+    }
+  ]
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 405&quot;, function () { pm.response.to.have.status(405); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;Allow header present&quot;, function () { pm.expect(pm.response.headers.has(&quot;Allow&quot;)).to.be.true; });</pre><div class="response-head"><h4>Saved response: PUT / (405)</h4><span class="status bad">405 METHOD NOT ALLOWED</span></div><pre>{
+  &quot;error&quot;: &quot;Method Not Allowed&quot;,
+  &quot;message&quot;: &quot;This HTTP method is not allowed on this route.&quot;
+}</pre></div></details><details class="request"><summary><span class="method post">POST</span><code>/orders/9/cancel</code><span class="request-name">Cancel an already-cancelled order (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9/cancel</p><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: Cancel an already-cancelled order (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Cancelled&#x27; to &#x27;Cancelled&#x27;. Allowed: none.&quot;
+}</pre></div></details><details class="request"><summary><span class="method patch">PATCH</span><code>/orders/9/status</code><span class="request-name">PATCH Cancelled -&gt; Preparing (409)</span><span class="status bad">409</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9/status</p><h4>Headers</h4><pre>Content-Type: application/json</pre><h4>Request body</h4><pre>{
+  &quot;status&quot;: &quot;Preparing&quot;
+}</pre><h4>Postman tests (3)</h4><pre>pm.test(&quot;Status is 409&quot;, function () { pm.response.to.have.status(409); });
+pm.test(&quot;JSON error shape&quot;, function () { const j = pm.response.json(); pm.expect(j).to.have.property(&quot;error&quot;); pm.expect(j).to.have.property(&quot;message&quot;); });
+pm.test(&quot;field is status&quot;, function () { pm.expect(pm.response.json().field).to.eql(&quot;status&quot;); });</pre><div class="response-head"><h4>Saved response: PATCH Cancelled -&gt; Preparing (409)</h4><span class="status bad">409 CONFLICT</span></div><pre>{
+  &quot;error&quot;: &quot;Conflict&quot;,
+  &quot;field&quot;: &quot;status&quot;,
+  &quot;message&quot;: &quot;Cannot move from &#x27;Cancelled&#x27; to &#x27;Preparing&#x27;. Allowed: none.&quot;
+}</pre></div></details><details class="request"><summary><span class="method delete">DELETE</span><code>/orders/9</code><span class="request-name">Cleanup: delete it</span><span class="status good">200</span></summary><div class="detail"><p class="endpoint-url">http://127.0.0.1:5000/orders/9</p><h4>Postman tests (1)</h4><pre>pm.test(&quot;Status is 200&quot;, function () { pm.response.to.have.status(200); });</pre><div class="response-head"><h4>Saved response: Cleanup: delete it</h4><span class="status good">200 OK</span></div><pre>{
+  &quot;message&quot;: &quot;Order 9 deleted.&quot;
+}</pre></div></details></section><footer>Food Delivery Orders API · Read-only documentation generated from the Postman Collection v2.1</footer></main></body></html>
